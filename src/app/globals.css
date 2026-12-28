@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #f4f4f5;
+  --surface: #09090b;
+  --surface-elevated: #18181b;
+  --border-subtle: #27272a;
+  --accent-cyan: #06b6d4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent: var(--accent-cyan);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  background: #000000;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000000;
+  color: #f4f4f5;
+  min-height: 100dvh;
+}
+
+/* Reusable keyboard-accessible focus ring */
+.focus-edi:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+/* Ambient athletic stage: Arena Spotlight Drift + Masked Tactical Grid (GPU-only) */
+.bg-edi-canvas {
+  position: relative;
+  isolation: isolate;
+  background-color: #030507;
+  overflow-x: clip;
+}
+
+.bg-edi-canvas::before {
+  content: "";
+  position: fixed;
+  inset: -22%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(44% 38% at 24% 20%, rgba(6, 182, 212, 0.16), transparent 70%),
+    radial-gradient(40% 34% at 80% 68%, rgba(34, 211, 238, 0.10), transparent 72%),
+    radial-gradient(52% 42% at 50% 106%, rgba(8, 145, 178, 0.12), transparent 70%);
+  will-change: transform, opacity;
+  animation: ediArenaDrift 18s ease-in-out infinite alternate;
+}
+
+.bg-edi-canvas::after {
+  content: "";
+  position: fixed;
+  inset: -44px;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 42%, #000 32%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 42%, #000 32%, transparent 100%);
+  will-change: transform;
+  animation: ediGridGlide 24s linear infinite;
+}
+
+/* Subtle OLED micro-grain overlay shared across all routes */
+.edi-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+@keyframes ediArenaDrift {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(-2.5%, -1.5%, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(2.5%, 2%, 0) scale(1.05);
+  }
+  100% {
+    opacity: 0.88;
+    transform: translate3d(-1.5%, 2.5%, 0) scale(0.99);
+  }
+}
+
+@keyframes ediGridGlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(44px, 44px, 0);
+  }
+}
+
+/* Crisp GPU-accelerated UI animations */
+@keyframes ediFadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ediFadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ediPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-edi-up {
+  animation: ediFadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-edi-down {
+  animation: ediFadeSlideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-edi-pop {
+  animation: ediPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-edi-up,
+  .animate-edi-down,
+  .animate-edi-pop,
+  .bg-edi-canvas::before,
+  .bg-edi-canvas::after {
+    animation: none;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0891b2;
+}
